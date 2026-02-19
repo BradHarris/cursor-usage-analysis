@@ -217,7 +217,13 @@ function renderHeatmap(rows) {
     buckets[key] = config.aggregate(buckets[key], r);
   });
 
-  const days = [...new Set(rows.map(r => toLocalDay(r.Date)))].sort();
+  const activeDays = [...new Set(rows.map(r => toLocalDay(r.Date)))].sort();
+  const minDay = activeDays[0];
+  const maxDay = activeDays[activeDays.length - 1];
+  const days = [];
+  for (let d = new Date(minDay + 'T00:00:00'); d <= new Date(maxDay + 'T00:00:00'); d.setDate(d.getDate() + 1)) {
+    days.push(d.toLocaleDateString('en-CA'));
+  }
   const hours = Array.from({ length: 24 }, (_, i) => i);
 
   const cellSize = 20;
