@@ -178,16 +178,27 @@ main {
 
 .card canvas {
   width: 100% !important;
+  margin: 0 auto;
+  display: block;
 }
 
 #heatmap-container {
   overflow-x: auto;
+  text-align: center;
+}
+
+#heatmap-container svg {
+  display: inline-block;
 }
 
 .pie-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
+}
+
+.pie-row .card canvas {
+  max-width: 400px;
 }
 
 @media (max-width: 768px) {
