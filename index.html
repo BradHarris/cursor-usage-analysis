@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cursor Usage Analysis</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head>
+<body>
+  <header>
+    <h1>Cursor Usage Analysis</h1>
+    <span class="tz-badge" id="tz-label"></span>
+  </header>
+
+  <main>
+    <div id="drop-zone">
+      <p><strong>Drop a CSV file here</strong> or click to select</p>
+      <p style="font-size:0.8rem; margin-top:0.5rem;">Accepts Cursor team usage event exports</p>
+      <input type="file" id="file-input" accept=".csv">
+    </div>
+
+    <div id="controls">
+      <label for="user-filter">User:</label>
+      <select id="user-filter"><option value="__all__">All Users</option></select>
+      <span class="file-info" id="file-info"></span>
+    </div>
+
+    <div id="summary" class="summary-row" style="display:none;"></div>
+
+    <div id="dashboard">
+      <div class="card">
+        <div class="card-header">
+          <h2>Heatmap by Hour</h2>
+          <div class="heatmap-toggle" id="heatmap-toggle">
+            <button class="active" data-metric="cost">Cost</button>
+            <button data-metric="tokens">Tokens</button>
+            <button data-metric="prompts">Prompts</button>
+          </div>
+        </div>
+        <div id="heatmap-container"></div>
+      </div>
+
+      <div class="card">
+        <h2>Total Tokens per Day</h2>
+        <canvas id="tokens-chart"></canvas>
+      </div>
+
+      <div class="card">
+        <h2>Cost per Day ($)</h2>
+        <canvas id="cost-chart"></canvas>
+      </div>
+
+      <div class="pie-row">
+        <div class="card">
+          <h2>Prompts by Model</h2>
+          <canvas id="model-prompts-chart"></canvas>
+        </div>
+        <div class="card">
+          <h2>Cost by Model</h2>
+          <canvas id="model-cost-chart"></canvas>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="heatmap-tooltip" id="heatmap-tooltip"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
